@@ -1377,7 +1377,7 @@
       <field type="uint16_t" name="brkval">Heap top.</field>
       <field type="uint16_t" name="freemem" units="bytes">Free memory.</field>
       <extensions/>
-      <field type="uint32_t" name="freemem32" units="bytes">Free memory (32 bit).</field>
+      <field type="uint32_t" name="freemem32" units="bytes" invalid="0">Free memory (32 bit).</field>
     </message>
     <message id="153" name="AP_ADC">
       <description>Raw ADC output.</description>
@@ -1645,7 +1645,7 @@
       <field type="uint8_t" name="flags" enum="CAMERA_FEEDBACK_FLAGS">Feedback flags.</field>
       <!-- future proofing -->
       <extensions/>
-      <field type="uint16_t" name="completed_captures">Completed image captures.</field>
+      <field type="uint16_t" name="completed_captures" invalid="0">Completed image captures.</field>
     </message>
     <message id="181" name="BATTERY2">
       <deprecated since="2017-04" replaced_by="BATTERY_STATUS"/>
@@ -1720,7 +1720,7 @@
       <field type="float" name="compass_variance">Compass variance.</field>
       <field type="float" name="terrain_alt_variance">Terrain Altitude variance.</field>
       <extensions/>
-      <field type="float" name="airspeed_variance">Airspeed variance.</field>
+      <field type="float" name="airspeed_variance" invalid="0">Airspeed variance.</field>
     </message>
     <!-- realtime PID tuning message -->
     <message id="194" name="PID_TUNING">
@@ -1733,8 +1733,8 @@
       <field type="float" name="I">I component.</field>
       <field type="float" name="D">D component.</field>
       <extensions/>
-      <field type="float" name="SRate">Slew rate.</field>
-      <field type="float" name="PDmod">P/D oscillation modifier.</field>
+      <field type="float" name="SRate" invalid="0">Slew rate.</field>
+      <field type="float" name="PDmod" invalid="0">P/D oscillation modifier.</field>
     </message>
     <message id="195" name="DEEPSTALL">
       <description>Deepstall path planning.</description>
@@ -1832,7 +1832,7 @@
       <field type="uint8_t" name="regstart">First register to read.</field>
       <field type="uint8_t" name="count">Count of registers to read.</field>
       <extensions/>
-      <field type="uint8_t" name="bank">Bank number.</field>
+      <field type="uint8_t" name="bank" invalid="0">Bank number.</field>
     </message>
     <message id="11001" name="DEVICE_OP_READ_REPLY">
       <description>Read registers reply.</description>
@@ -1842,7 +1842,7 @@
       <field type="uint8_t" name="count">Count of bytes read.</field>
       <field type="uint8_t[128]" name="data">Reply data.</field>
       <extensions/>
-      <field type="uint8_t" name="bank">Bank number.</field>
+      <field type="uint8_t" name="bank" invalid="0">Bank number.</field>
     </message>
     <message id="11002" name="DEVICE_OP_WRITE">
       <description>Write registers for a device.</description>
@@ -1857,7 +1857,7 @@
       <field type="uint8_t" name="count">Count of registers to write.</field>
       <field type="uint8_t[128]" name="data">Write data.</field>
       <extensions/>
-      <field type="uint8_t" name="bank">Bank number.</field>
+      <field type="uint8_t" name="bank" invalid="0">Bank number.</field>
     </message>
     <message id="11003" name="DEVICE_OP_WRITE_REPLY">
       <description>Write registers reply.</description>
