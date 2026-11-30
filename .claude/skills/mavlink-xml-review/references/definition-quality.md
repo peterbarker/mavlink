@@ -71,7 +71,7 @@ Prefer the smallest type that holds the full range at the resolution the *most d
 ## Unknown / invalid values
 
 - Every field that can be unknown or unavailable says how that is signalled, preferably with the `invalid` attribute (`invalid="UINT16_MAX"`, `invalid="NaN"`, `invalid="[0]"` for arrays) plus prose.
-- For **extension fields**, the unknown/not-set value must be zero — see `compatibility.md`, "Extension fields". Using `UINT16_MAX` as "unknown" in an extension is a `bug`, because old senders send 0.
+- For **extension fields**, the unknown/not-set value must be zero — see `compatibility.md`, "Extension fields". Using `UINT16_MAX` as "unknown" in an extension is a `bug`, because old senders send 0. Declare it with `invalid="0"` (`invalid="[0]"` for arrays); a new extension field without it is `should-fix`. (Some older extensions give 0 a real meaning, e.g. `mission_type` 0 = `MAV_MISSION_TYPE_MISSION`; those stay unmarked.)
 - For base fields in new messages, prefer 0 as "unknown/not set" too where 0 isn't a meaningful value — it truncates.
 - Enums used by new fields have a 0 entry meaning unknown/none unless 0 is a genuine value; bitmask enums don't contain 0 (the consistency check enforces this).
 
