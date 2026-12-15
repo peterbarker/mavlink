@@ -25,6 +25,23 @@
     <!--  * the data payload of mavlink commands (as used in the COMMAND_INT and COMMAND_LONG messages) -->
     <!-- ALL the entries in the MAV_CMD enum have a maximum of 7 parameters -->
     <enum name="MAV_CMD">
+      <entry value="225" name="MAV_CMD_DO_VTOL_LAND" hasLocation="true" isDestination="true" command="true">
+        <wip since="2026-12"/>
+        <!-- This command is work-in-progress and it can therefore change. It should NOT be used in stable production environments. -->
+        <description>Fly to a location and land there vertically, starting immediately.
+          This is intended for guided commands (for missions use MAV_CMD_NAV_VTOL_LAND or MAV_CMD_NAV_LAND instead).
+          It must be sent in a COMMAND_INT. The vehicle changes to whatever mode it needs in order to comply.
+          The command is accepted once the vehicle starts towards the location. It remains in effect until the vehicle has landed, changes mode, or is given another destination.
+          The vehicle must reject the command, and carry on with what it was doing, if it is not flying, cannot land vertically, cannot navigate to the location, or cannot comply with a parameter that is not set to its default.
+        </description>
+        <param index="1" label="Speed" units="m/s" default="NaN">Ground speed on the way to the location. Must be greater than zero. NaN to use the vehicle's default.</param>
+        <param index="2" reserved="true" default="NaN"/>
+        <param index="3" label="Transit Altitude" units="m" default="NaN">Altitude at which to arrive above the landing location, in the same frame as param 7. NaN to use the vehicle's default.</param>
+        <param index="4" label="Yaw" units="deg" default="NaN">Yaw angle to land with, relative to north. NaN to leave the yaw to the vehicle.</param>
+        <param index="5" label="Latitude">Latitude of the landing location.</param>
+        <param index="6" label="Longitude">Longitude of the landing location.</param>
+        <param index="7" label="Landing Altitude" units="m" default="NaN">Altitude of the landing surface. NaN to land on the ground, the altitude of which is then for the vehicle to determine.</param>
+      </entry>
       <entry value="610" name="MAV_CMD_DO_SET_SYS_CMP_ID" command="true">
         <wip since="2024-03"/>
         <!-- This command is work-in-progress and it can therefore change. It should NOT be used in stable production environments. -->
